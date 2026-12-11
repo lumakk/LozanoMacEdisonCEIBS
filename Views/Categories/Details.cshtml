@@ -1,0 +1,43 @@
+@model InventoryMvcApp.Models.Category
+@{
+    ViewData["Title"] = "Category Details";
+}
+
+<h1>Category Details</h1>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Name)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Name)</dd>
+    <dt class="col-sm-3">Equipment Count</dt>
+    <dd class="col-sm-9">@Model.Equipments.Count</dd>
+</dl>
+
+@if (Model.Equipments.Any())
+{
+    <h5>Equipment in this category</h5>
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Asset Tag</th>
+                <th>Item Name</th>
+                <th>Brand</th>
+                <th>Available Stock</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var e in Model.Equipments)
+            {
+                <tr>
+                    <td>@e.AssetTag</td>
+                    <td>@e.ItemName</td>
+                    <td>@e.Brand</td>
+                    <td>@e.AvailableStock</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+<a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>

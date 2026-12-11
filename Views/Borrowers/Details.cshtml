@@ -1,0 +1,55 @@
+@model InventoryMvcApp.Models.Borrower
+@{
+    ViewData["Title"] = "Borrower Details";
+}
+
+<h1>Borrower Details</h1>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.FullName)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.FullName)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.IdNumber)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.IdNumber)</dd>
+</dl>
+
+<h5>Borrowing History</h5>
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Equipment</th>
+            <th>Quantity</th>
+            <th>Borrow Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.BorrowRecords.Any())
+        {
+            <tr>
+                <td colspan="4" class="text-center text-muted py-4">No borrow records.</td>
+            </tr>
+        }
+        @foreach (var r in Model.BorrowRecords.OrderByDescending(r => r.BorrowDate))
+        {
+            <tr>
+                <td>@(r.Equipment != null ? $"{r.Equipment.AssetTag} - {r.Equipment.ItemName}" : "-")</td>
+                <td>@r.Quantity</td>
+                <td>@r.BorrowDate.ToString("yyyy-MM-dd")</td>
+                <td>
+                    @if (r.IsReturned)
+                    {
+                        <span class="badge bg-success">Returned</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">Borrowed</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+<a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>

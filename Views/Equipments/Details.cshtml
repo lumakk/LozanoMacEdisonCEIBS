@@ -1,0 +1,94 @@
+@model InventoryMvcApp.Models.Equipment
+@{
+    ViewData["Title"] = "Equipment Details";
+    var lowStock = Model.AvailableStock == 0 ||
+                   Model.AvailableStock <= Math.Max(1, (int)(Model.TotalQuantity * 0.1));
+}
+
+<h1>Equipment Details</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <dl class="row">
+            <dt class="col-sm-5">@Html.DisplayNameFor(model => model.AssetTag)</dt>
+            <dd class="col-sm-7">@Html.DisplayFor(model => model.AssetTag)</dd>
+
+            <dt class="col-sm-5">@Html.DisplayNameFor(model => model.ItemName)</dt>
+            <dd class="col-sm-7">@Html.DisplayFor(model => model.ItemName)</dd>
+
+            <dt class="col-sm-5">@Html.DisplayNameFor(model => model.Brand)</dt>
+            <dd class="col-sm-7">@Html.DisplayFor(model => model.Brand)</dd>
+
+            <dt class="col-sm-5">@Html.DisplayNameFor(model => model.CategoryId)</dt>
+            <dd class="col-sm-7">@(Model.Category?.Name ?? "-")</dd>
+
+            <dt class="col-sm-5">@Html.DisplayNameFor(model => model.UnitCost)</dt>
+            <dd class="col-sm-7">&#8369;@Model.UnitCost.ToString("N2")</dd>
+
+            <dt class="col-sm-5">@Html.DisplayNameFor(model => model.TotalQuantity)</dt>
+            <dd class="col-sm-7">@Html.DisplayFor(model => model.TotalQuantity)</dd>
+
+            <dt class="col-sm-5">@Html.DisplayNameFor(model => model.AvailableStock)</dt>
+            <dd class="col-sm-7">
+                <span class="badge @(lowStock ? "bg-warning text-dark" : "bg-primary")">@Html.DisplayFor(model => model.AvailableStock)</span>
+            </dd>
+
+            <dt class="col-sm-5">@Html.DisplayNameFor(model => model.DateAcquired)</dt>
+            <dd class="col-sm-7">@Model.DateAcquired.ToString("yyyy-MM-dd")</dd>
+
+            <dt class="col-sm-5">@Html.DisplayNameFor(model => model.IsOperational)</dt>
+            <dd class="col-sm-7">
+                @if (Model.IsOperational)
+                {
+                    <span class="badge bg-success">Operational</span>
+                }
+                else
+                {
+                    <span class="badge bg-danger">Under Repair</span>
+                }
+            </dd>
+        </dl>
+    </div>
+</div>
+
+<h5>Borrow Records</h5>
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Borrower</th>
+            <th>Quantity</th>
+            <th>Borrow Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.BorrowRecords.Any())
+        {
+            <tr>
+                <td colspan="4" class="text-center text-muted py-4">No borrow records.</td>
+            </tr>
+        }
+        @foreach (var r in Model.BorrowRecords.OrderByDescending(r => r.BorrowDate))
+        {
+            <tr>
+                <td>@(r.Borrower?.FullName ?? "-")</td>
+                <td>@r.Quantity</td>
+                <td>@r.BorrowDate.ToString("yyyy-MM-dd")</td>
+                <td>
+                    @if (r.IsReturned)
+                    {
+                        <span class="badge bg-success">Returned</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">Borrowed</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+<a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>

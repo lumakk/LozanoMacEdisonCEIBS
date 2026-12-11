@@ -1,0 +1,39 @@
+@model InventoryMvcApp.Models.Equipment
+@{
+    ViewData["Title"] = "Delete Equipment";
+}
+
+<h1>Delete Equipment</h1>
+
+<h3 class="text-danger">Are you sure you want to delete this equipment?</h3>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.AssetTag)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.AssetTag)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ItemName)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.ItemName)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Brand)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Brand)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CategoryId)</dt>
+    <dd class="col-sm-9">@(Model.Category?.Name ?? "-")</dd>
+
+    <dt class="col-sm-3">Borrow Records</dt>
+    <dd class="col-sm-9">@Model.BorrowRecords.Count</dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger" @(Model.BorrowRecords.Any() ? "disabled" : "")>Delete</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+</form>
+
+@if (Model.BorrowRecords.Any())
+{
+    <div class="alert alert-warning mt-3">
+        This equipment cannot be deleted because it has borrowing records.
+    </div>
+}

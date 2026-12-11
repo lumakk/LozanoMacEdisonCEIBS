@@ -1,0 +1,29 @@
+@model InventoryMvcApp.Models.Category
+@{
+    ViewData["Title"] = "Delete Category";
+}
+
+<h1>Delete Category</h1>
+
+<h3 class="text-danger">Are you sure you want to delete this category?</h3>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Name)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Name)</dd>
+    <dt class="col-sm-3">Equipment Count</dt>
+    <dd class="col-sm-9">@Model.Equipments.Count</dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger" @(Model.Equipments.Any() ? "disabled" : "")>Delete</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+</form>
+
+@if (Model.Equipments.Any())
+{
+    <div class="alert alert-warning mt-3">
+        This category cannot be deleted because it still has equipment assigned to it.
+    </div>
+}

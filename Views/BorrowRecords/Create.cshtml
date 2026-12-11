@@ -1,0 +1,59 @@
+@model InventoryMvcApp.Models.BorrowRecord
+@{
+    ViewData["Title"] = "Borrow Item";
+}
+
+<h1>Borrow Item</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-7">
+        @if (!ViewData.ModelState.IsValid)
+        {
+            var errors = ViewData.ModelState
+                .Where(v => v.Value != null && v.Value.Errors.Any())
+                .SelectMany(v => v.Value!.Errors.Select(e => string.IsNullOrWhiteSpace(e.ErrorMessage) ? e.Exception?.Message ?? "Invalid value." : e.ErrorMessage))
+                .ToList();
+            if (errors.Any())
+            {
+                <div class="alert alert-danger" role="alert">
+                    <strong>Borrowing blocked:</strong>
+                    <ul class="mb-0">
+                        @foreach (var error in errors)
+                        {
+                            <li>@error</li>
+                        }
+                    </ul>
+                </div>
+            }
+        }
+
+        <form asp-action="Create">
+            <div class="mb-3">
+                <label asp-for="BorrowerId" class="form-label">Borrower</label>
+                <select asp-for="BorrowerId" class="form-select" asp-items="ViewBag.BorrowerId">
+                    <option value="">-- Select Borrower --</option>
+                </select>
+                <span asp-validation-for="BorrowerId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="EquipmentId" class="form-label">Equipment</label>
+                <select asp-for="EquipmentId" class="form-select" asp-items="ViewBag.EquipmentId">
+                    <option value="">-- Select Equipment --</option>
+                </select>
+                <span asp-validation-for="EquipmentId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Quantity" class="form-label"></label>
+                <input asp-for="Quantity" class="form-control" />
+                <span asp-validation-for="Quantity" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Borrow</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
